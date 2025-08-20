@@ -1,0 +1,11 @@
+Listar tópicos:
+docker exec -it kafka /usr/bin/kafka-topics  --bootstrap-server localhost:29092  --list
+
+Crear un tópico:
+docker exec -it kafka kafka-topics --bootstrap-server localhost:29092 --create --topic verify-client-request --partitions 1 --replication-factor 1
+
+Crear un consumidor:
+docker exec -it kafka kafka-console-consumer --bootstrap-server localhost:29092 --topic verify-client-request --from-beginning
+
+Producir mensajes manualmente:
+docker exec -it kafka kafka-console-producer --broker-list localhost:29092 --topic verify-client-request

@@ -1,0 +1,329 @@
+{
+	"info": {
+		"_postman_id": "3908e720-b3cc-4fc0-9aee-147a656b6c4c",
+		"name": "banking-application",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "6608541"
+	},
+	"item": [
+		{
+			"name": "customer",
+			"item": [
+				{
+					"name": "customer/create",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerCode\": \"CUS-001\",\n  \"customerSecret\": \"secret-001\",\n  \"status\": \"ACTIVE\",\n  \"name\": \"John Doe\",\n  \"gender\": \"MALE\",\n  \"age\": 30,\n  \"identification\": \"1234567890\",\n  \"address\": \"Calle 123\",\n  \"phone\": \"1234567890\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{customerBaseUrl}}/customers",
+							"host": [
+								"{{customerBaseUrl}}"
+							],
+							"path": [
+								"customers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "customer/find-all",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{customerBaseUrl}}/customers",
+							"host": [
+								"{{customerBaseUrl}}"
+							],
+							"path": [
+								"customers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "customer/find-by-id",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{customerBaseUrl}}/customers/1",
+							"host": [
+								"{{customerBaseUrl}}"
+							],
+							"path": [
+								"customers",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "customer/update",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": 1,\n    \"name\": \"John Doe\",\n    \"gender\": \"MALE\",\n    \"age\": 30,\n    \"identification\": \"1234567890\",\n    \"address\": \"Calle 123\",\n    \"phone\": \"1234567890\",\n    \"customerCode\": \"CUS-001\",\n    \"customerSecret\": \"secret-changed\",\n    \"status\": \"ACTIVE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{customerBaseUrl}}/customers/1",
+							"host": [
+								"{{customerBaseUrl}}"
+							],
+							"path": [
+								"customers",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "customer/delete",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{customerBaseUrl}}/customers/1",
+							"host": [
+								"{{customerBaseUrl}}"
+							],
+							"path": [
+								"customers",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "banking-account",
+			"item": [
+				{
+					"name": "banking-account/create",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountNumber\": \"1234567890\",\n  \"initialBalance\": 1000.00,\n  \"accountType\": \"CHECKING_ACCOUNT\",\n  \"customerId\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/banking-accounts",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"banking-accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "banking-account/list",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/banking-accounts",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"banking-accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "banking-account/view",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/banking-accounts/5",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"banking-accounts",
+								"5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "banking-account/delete",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/banking-accounts/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"banking-accounts",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "banking-account/update",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": 5,\n    \"accountNumber\": \"1234567891\",\n    \"initialBalance\": 1000.00,\n    \"totalBalance\": 1000.00,\n    \"accountType\": \"CHECKING_ACCOUNT\",\n    \"customerId\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/banking-accounts/5",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"banking-accounts",
+								"5"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://localhost:8081",
+			"type": "default"
+		},
+		{
+			"key": "customerBaseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
